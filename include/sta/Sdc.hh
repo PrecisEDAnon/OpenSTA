@@ -625,6 +625,8 @@ public:
 		      float &cap,
 		      bool &exists,
                       bool &subtract_pin_cap) const;
+  void setLegacySubtractPinCapMode(bool mode);
+  bool legacySubtractPinCapMode() const { return legacy_subtract_pin_cap_mode_; }
   // Pin capacitance derated by operating conditions and instance pvt.
   float pinCapacitance(const Pin *pin,
 		       const RiseFall *rf,
@@ -1345,6 +1347,7 @@ protected:
   std::vector<NetWireCapMap> net_wire_cap_maps_;
   // Indexed by corner_index.
   std::vector<PinWireCapMap> drvr_pin_wire_cap_maps_;
+  bool legacy_subtract_pin_cap_mode_ = false;
   NetResistanceMap net_res_map_;
   PinSet disabled_pins_;
   PortSet disabled_ports_;

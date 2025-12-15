@@ -285,7 +285,8 @@ Sta::Sta() :
   graph_sdc_annotated_(false),
   // Default to same parasitics for all corners.
   parasitics_per_corner_(false),
-  properties_(this)
+  properties_(this),
+  legacy_crpr_mode_(false)
 {
 }
 
@@ -2206,6 +2207,12 @@ Sta::setCrprMode(CrprMode mode)
       && variables_->crprMode() != mode)
     search_->arrivalsInvalid();
   variables_->setCrprMode(mode);
+}
+
+void
+Sta::setLegacyCrprMode(bool mode)
+{
+  legacy_crpr_mode_ = mode;
 }
 
 bool

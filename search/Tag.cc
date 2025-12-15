@@ -33,6 +33,7 @@
 #include "Graph.hh"
 #include "Corner.hh"
 #include "Search.hh"
+#include "Sta.hh"
 #include "PathAnalysisPt.hh"
 #include "ClkInfo.hh"
 
@@ -579,6 +580,17 @@ bool
 Tag::stateEqualCrpr(const Tag *tag1,
 		    const Tag *tag2)
 {
+  const bool legacy_mode = Sta::sta() ? Sta::sta()->legacyCrprMode() : false;
+  auto is_crpr_exception = [&](ExceptionPath *exception) {
+    if (exception == nullptr) {
+      return false;
+    }
+    if (exception->isLoop()) {
+      return true;
+    }
+    return legacy_mode && exception->isFalse();
+  };
+
   ExceptionStateSet *states1 = tag1->states();
   ExceptionStateSet *states2 = tag2->states();
   ExceptionStateSet::Iterator state_iter1(states1);
@@ -589,7 +601,7 @@ Tag::stateEqualCrpr(const Tag *tag1,
     while (state_iter1.hasNext()) {
       state1 = state_iter1.next();
       ExceptionPath *exception1 = state1->exception();
-      if (exception1->isLoop())
+      if (is_crpr_exception(exception1))
 	break;
       else
 	state1 = nullptr;
@@ -598,7 +610,7 @@ Tag::stateEqualCrpr(const Tag *tag1,
     while (state_iter2.hasNext()) {
       state2 = state_iter2.next();
       ExceptionPath *exception2 = state2->exception();
-      if (exception2->isLoop())
+      if (is_crpr_exception(exception2))
 	break;
       else
 	state2 = nullptr;

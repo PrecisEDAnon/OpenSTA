@@ -1285,6 +1285,8 @@ public:
   // TCL variable sta_crpr_mode.
   CrprMode crprMode() const;
   void setCrprMode(CrprMode mode);
+  bool legacyCrprMode() const { return legacy_crpr_mode_; }
+  void setLegacyCrprMode(bool mode);
   // TCL variable sta_pocv_enabled.
   // Parametric on chip variation (statisical sta).
   bool pocvEnabled() const;
@@ -1477,6 +1479,7 @@ protected:
   bool parasitics_per_corner_;
   bool parasitics_per_min_max_;
   Properties properties_;
+  bool legacy_crpr_mode_ = false;
 
   // Singleton sta used by tcl command interpreter.
   static Sta *sta_;

@@ -2960,6 +2960,32 @@ proc set_load { args } {
 
 ################################################################
 
+define_cmd_args "set_legacy_load_subtract_pin_cap_mode" {value}
+
+proc set_legacy_load_subtract_pin_cap_mode { value } {
+  if { ![string is boolean -strict $value] } {
+    sta_error 483 "set_legacy_load_subtract_pin_cap_mode expects a boolean argument."
+  }
+
+  set normalized [string tolower $value]
+  set enabled [expr {[lsearch -exact {1 true yes on} $normalized] != -1}]
+  set_legacy_load_subtract_pin_cap_mode_cmd $enabled
+}
+
+define_cmd_args "set_ng45_legacy_timing_mode" {value}
+
+proc set_ng45_legacy_timing_mode { value } {
+  if { ![string is boolean -strict $value] } {
+    sta_error 483 "set_ng45_legacy_timing_mode expects a boolean argument."
+  }
+
+  set normalized [string tolower $value]
+  set enabled [expr {[lsearch -exact {1 true yes on} $normalized] != -1}]
+  set_ng45_legacy_timing_mode_cmd $enabled
+}
+
+################################################################
+
 define_cmd_args "set_logic_dc" {port_list}
 
 proc set_logic_dc { port_list } {

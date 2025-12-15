@@ -228,6 +228,20 @@ set_net_wire_cap(const Net *net,
 }
 
 void
+set_legacy_load_subtract_pin_cap_mode_cmd(bool mode)
+{
+  Sta::sta()->sdc()->setLegacySubtractPinCapMode(mode);
+}
+
+void
+set_ng45_legacy_timing_mode_cmd(bool mode)
+{
+  Sta* sta = Sta::sta();
+  sta->sdc()->setLegacySubtractPinCapMode(mode);
+  sta->setLegacyCrprMode(mode);
+}
+
+void
 set_wire_load_mode_cmd(const char *mode_name)
 {
   WireloadMode mode = stringWireloadMode(mode_name);

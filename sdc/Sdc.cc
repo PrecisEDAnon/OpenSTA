@@ -3075,12 +3075,21 @@ Sdc::drvrPinWireCap(const Pin *pin,
   if (net_caps) {
     net_caps->value(min_max, cap, exists);
     subtract_pin_cap = net_caps->subtractPinCap(min_max);
+    if (legacy_subtract_pin_cap_mode_) {
+      subtract_pin_cap = false;
+    }
   }
   else {
     cap = 0.0;
     exists = false;
     subtract_pin_cap = false;
   }
+}
+
+void
+Sdc::setLegacySubtractPinCapMode(bool mode)
+{
+  legacy_subtract_pin_cap_mode_ = mode;
 }
 
 void
